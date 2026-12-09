@@ -468,6 +468,14 @@ def build_top(services, works, by_slug):
     <p>このページでは主要8サービスを、料金・無料期間・作品数といった同じ条件で並べました。数字はすべて各社の公式発表にもとづきます（{DATA_AS_OF}）。</p>
   </div>
   <section class="sec">
+    <div class="card">
+      <p class="category">2027年冬アニメ</p>
+      <h3 style="border:none;padding:0;margin-top:10px;">2027年冬アニメはどこで見れる？</h3>
+      <p>2027年1月開始の注目作8作品の配信先を、公式発表ベースでまとめました。</p>
+      <p><a href="{SITE_URL}season/2027-winter/">2027年冬アニメ見放題配信まとめを見る →</a></p>
+    </div>
+  </section>
+  <section class="sec">
     {sec_head("アニメ見放題サービス 比較表", "", "料金は税込")}
     {table}
     <p class="table-note">料金は税込。月額料金は登録方法（Web／アプリ）で異なる場合があります。作品数が「非公表」のサービスは、公式に本数を発表していません。</p>
@@ -834,6 +842,167 @@ def build_work_page(w, by_slug, works, services):
     )
 
 
+# ===== 2027年冬アニメ ハブページ =====
+# 配信情報は各作品の公式サイト・公式発表で確認したものだけを掲載する。
+# 確認日: 2026年12月10日。出典は各エントリの sources に記録（ページには表示しない）。
+# 並び順は放送開始日順（読者が放送スケジュール順に追えるようにするため）。
+HUB_DATA_AS_OF = "2026年12月10日時点"
+
+WINTER_2027_WORKS = [
+    {
+        "title": "雑用付与術師が自分の最強に気付くまで",
+        "broadcast": "2027年1月4日（月）22:00〜 TOKYO MX・MBS・BS11ほか全国約20局",
+        "streaming": "Netflixで第1話・第2話を同時配信（第2話以降は地上波先行配信）。U-NEXT・dアニメストア・Prime Video・ABEMAなどでも、第1話から地上波最速放送と同時配信",
+        "services": ["netflix", "u-next", "d-anime-store", "amazon-prime-video", "abema-premium"],
+        "sources": [
+            "https://zatsuyofuyo-pr.com/ （公式サイト 2026.12.08「放送情報＆配信情報 詳細決定！」）",
+            "公式第3弾PV概要欄（YouTube）の配信情報",
+        ],
+    },
+    {
+        "title": "魔入りました！入間くん if Episode of 魔フィア",
+        "broadcast": "2027年1月4日（月）23:00〜 NHK総合（全12話）",
+        "streaming": "U-NEXT・アニメタイムズ・アニメ放題で1月5日12:00から先行配信。DMM TV・dアニメストア・Disney+・Hulu・ABEMAプレミアムなどは1月7日12:00から配信",
+        "services": ["u-next", "dmm-tv", "d-anime-store", "disney-plus", "hulu", "abema-premium"],
+        "sources": [
+            "https://www.nhk-character.com/chara/irumafia/streaming/ （公式サイト STREAMING）",
+            "https://www.nhk.jp/g/blog/0ydej9l72e/ （NHK公式：放送枠・初回放送日）",
+        ],
+    },
+    {
+        "title": "結界師の一輪華",
+        "broadcast": "2027年1月6日（水）23:00〜 TOKYO MXほか（第1話は1時間スペシャル）",
+        "streaming": "Netflixで1月6日23:00から地上波同時・先行配信。そのほかの配信サイトは順次配信予定で、サービス名は未発表（2026年12月10日時点）",
+        "services": ["netflix"],
+        "sources": [
+            "TVアニメ「結界師の一輪華」公式サイト 放送・配信情報（公式発表）",
+            "Netflix Japan公式発表（Netflixに作品ページあり）",
+        ],
+    },
+    {
+        "title": "ヒストリエ",
+        "broadcast": "2027年1月8日（金）25:23〜 MBS・TBS系「アニメイズム」枠ほか（初回は2話連続放送）",
+        "streaming": "Prime Videoで1月8日25:53から最速配信。そのほかの配信プラットフォームは1月13日25:53から順次配信開始で、サービス名は公式サイトで未公表（2026年12月10日時点）",
+        "services": ["amazon-prime-video"],
+        "sources": [
+            "https://www.historie.info/ （公式サイト 放送・配信情報）",
+        ],
+    },
+    {
+        "title": "ひらやすみ",
+        "broadcast": "2027年1月9日（土）23:45〜 NHK総合",
+        "streaming": "Netflix・U-NEXTで、放送終了後の深夜1:15から配信",
+        "services": ["netflix", "u-next"],
+        "sources": [
+            "https://www.nhk.jp/g/blog/jejwsqf6wrfy/ （NHK公式：放送予定）",
+            "https://hirayasumi-anime.jp/ （公式サイト：Netflix・U-NEXTで2027年1月配信予定）",
+        ],
+    },
+    {
+        "title": "あかね噺 第2期",
+        "broadcast": "2027年1月9日（土）23:30〜 テレビ朝日系「IMAnimation」枠",
+        "streaming": "ABEMA・Netflixで1月10日（日）0:00から先行配信（ABEMAはクール中、最新話まで全話無料）。そのほかの配信プラットフォームも順次配信予定だが、開始日時は未発表（2026年12月10日時点）",
+        "services": ["abema-premium", "netflix"],
+        "sources": [
+            "https://akane-banashi.com/onair/ （公式サイト 放送・配信情報）",
+            "株式会社AbemaTV プレスリリース（PR TIMES、2026年11月）：ABEMA最速無料配信",
+        ],
+    },
+    {
+        "title": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
+        "broadcast": "2027年1月9日（土）24:00〜 TOKYO MX・BS11ほか",
+        "streaming": "ABEMA・dアニメストアほか各配信プラットフォームで順次配信開始。そのほかのサービス名は公式発表で未公表（2026年12月10日時点）",
+        "services": ["abema-premium", "d-anime-store"],
+        "sources": [
+            "アニプレックス公式ニュース（2026年11月11日発表の放送・配信情報）",
+            "TVアニメ「マッシュル-MASHLE-」公式サイト https://mashle.pw/",
+        ],
+    },
+    {
+        "title": "SAKAMOTO DAYS 第2期",
+        "broadcast": "2027年1月18日（月）24:00〜 テレ東系",
+        "streaming": "Netflixで第1話を先行配信（第1話のみTV放送と同時配信）。DMM TV・dアニメストア・U-NEXT・Prime Video・Hulu・Disney+・ABEMAなどでも、TV放送後に順次配信（公式サイトの配信先一覧より）",
+        "services": ["netflix", "dmm-tv", "d-anime-store", "u-next", "amazon-prime-video", "hulu", "disney-plus", "abema-premium"],
+        "sources": [
+            "https://sakamotodays.jp/onair/ （公式サイト ON AIR）",
+        ],
+    },
+]
+
+
+def build_hub_page(by_slug):
+    cards = []
+    for w in WINTER_2027_WORKS:
+        links = "、".join(
+            f'<a href="{SITE_URL}service/{slug}/">{esc(by_slug[slug]["name"])}</a>'
+            for slug in w["services"]
+            if slug in by_slug
+        )
+        cards.append(
+            '<article class="card">'
+            f"<h3 style=\"margin-top:0;border:none;padding:0;font-size:19px;\">{esc(w['title'])}</h3>"
+            f"<p style=\"margin:6px 0 0;\"><strong>放送開始：</strong>{esc(w['broadcast'])}</p>"
+            f"<p style=\"margin:6px 0 0;\"><strong>配信：</strong>{esc(w['streaming'])}</p>"
+            f'<p class="meta" style="font-size:13px;color:var(--sub);">サービス詳細：{links}</p>'
+            "</article>"
+        )
+
+    dmm = by_slug["dmm-tv"]
+    dmm_titles = [w for w in WINTER_2027_WORKS if "dmm-tv" in w["services"]]
+    dmm_items = "".join(f"<li>{esc(w['title'])}</li>" for w in dmm_titles)
+    dmm_section = f"""
+  <section class="sec">
+    {sec_head("DMM TVで見れる2027年冬アニメ", "teal")}
+    <div class="card">
+      <p>この8作品のうち、公式発表でDMM TVでの配信が確認できたのは次の作品です（{HUB_DATA_AS_OF}）。</p>
+      <ul>{dmm_items}</ul>
+      <p class="table-note">DMM TVの月額料金は{esc(dmm['price_monthly'])}、無料期間は{esc(dmm['free_trial'])}です（{DATA_AS_OF}）。</p>
+      {affiliate_button(dmm)}
+    </div>
+  </section>"""
+
+    body = f"""
+  {breadcrumb([("トップ", SITE_URL), ("2027年冬アニメはどこで見れる？見放題配信まとめ", None)])}
+  <div class="card lead">
+    <p>2027年1月から始まる冬アニメのうち、注目作8作品について、<strong>各作品の公式サイト・公式発表で確認できた配信情報</strong>だけをまとめました（{HUB_DATA_AS_OF}）。</p>
+    <p>配信先は放送開始日順に並べています。公式発表で名前が出ていないサービスは「未確認」として載せていません（配信が決まっていないという意味ではありません）。発表が進み次第、随時更新します。</p>
+  </div>
+  <section class="sec">
+    {sec_head("2027年冬アニメ 作品別・配信まとめ", "", "放送開始日順")}
+    {''.join(cards)}
+    <p class="table-note">各サービスの月額料金・無料期間は<a href="{SITE_URL}">トップの比較表</a>と各サービスの詳細ページで確認できます。配信スケジュールは変更になる場合があります。最新情報は各作品・各サービスの公式サイトでご確認ください。</p>
+  </section>{dmm_section}
+  <section class="sec">
+    <div class="card">
+      <h2 style="margin-top:0;">サービス選びに迷ったら</h2>
+      <p>冬アニメ以外の作品も含めてサービスを比べたい場合は、主要8サービスを料金・無料期間・作品数で並べた<a href="{SITE_URL}">トップの比較表</a>をご覧ください。</p>
+    </div>
+  </section>
+"""
+    structured = [
+        breadcrumb_ld(
+            [("トップ", SITE_URL), ("2027年冬アニメはどこで見れる？見放題配信まとめ", f"{SITE_URL}season/2027-winter/")]
+        ),
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "2027年冬アニメ 配信まとめ",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": w["title"]}
+                for i, w in enumerate(WINTER_2027_WORKS)
+            ],
+        },
+    ]
+    return render_page(
+        f"2027年冬アニメはどこで見れる？見放題配信まとめ｜{SITE_NAME}",
+        "2027年1月開始の冬アニメ8作品（SAKAMOTO DAYS 第2期、入間くん if、ヒストリエほか）の配信サービスを、各作品の公式発表ベースでまとめました。放送開始日順に確認できます。",
+        "season/2027-winter/",
+        body,
+        structured=structured,
+        h1_text="2027年冬アニメはどこで見れる？見放題配信まとめ",
+    )
+
+
 def main():
     with SERVICES_FILE.open("r", encoding="utf-8") as f:
         services = json.load(f)
@@ -849,6 +1018,7 @@ def main():
     for s in services:
         pages.append((f"service/{s['slug']}/", build_service_page(s, services, works)))
     pages.append(("privacy/", build_privacy_page()))
+    pages.append(("season/2027-winter/", build_hub_page(by_slug)))
     for w in works:
         pages.append((f"work/{w['slug']}/", build_work_page(w, by_slug, works, services)))
 
