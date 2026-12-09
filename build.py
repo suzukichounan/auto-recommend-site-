@@ -851,6 +851,9 @@ HUB_DATA_AS_OF = "2026年12月10日時点"
 WINTER_2027_WORKS = [
     {
         "title": "雑用付与術師が自分の最強に気付くまで",
+        "slug": "zatsuyofuyo",
+        "fastest": "Netflix（第1話・第2話を同時配信し、第2話以降は地上波先行配信）",
+        "conclusion": "最速で追うならNetflix。第2話以降は地上波より先に配信される",
         "broadcast": "2027年1月4日（月）22:00〜 TOKYO MX・MBS・BS11ほか全国約20局",
         "streaming": "Netflixで第1話・第2話を同時配信（第2話以降は地上波先行配信）。U-NEXT・dアニメストア・Prime Video・ABEMAなどでも、第1話から地上波最速放送と同時配信",
         "services": ["netflix", "u-next", "d-anime-store", "amazon-prime-video", "abema-premium"],
@@ -861,6 +864,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "魔入りました！入間くん if Episode of 魔フィア",
+        "slug": "iruma-kun-if",
+        "fastest": "U-NEXT（1月5日12:00から先行配信。アニメタイムズ・アニメ放題も同時刻から）",
+        "conclusion": "最速はU-NEXTの1月5日先行配信。DMM TVでも1月7日から見れる",
         "broadcast": "2027年1月4日（月）23:00〜 NHK総合（全12話）",
         "streaming": "U-NEXT・アニメタイムズ・アニメ放題で1月5日12:00から先行配信。DMM TV・dアニメストア・Disney+・Hulu・ABEMAプレミアムなどは1月7日12:00から配信",
         "services": ["u-next", "dmm-tv", "d-anime-store", "disney-plus", "hulu", "abema-premium"],
@@ -871,6 +877,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "結界師の一輪華",
+        "slug": "kekkaishi-no-ichirinka",
+        "fastest": "Netflix（1月6日23:00から地上波同時・先行配信）",
+        "conclusion": "確認できている配信は今のところNetflixだけ。地上波と同時に最速で見れる",
         "broadcast": "2027年1月6日（水）23:00〜 TOKYO MXほか（第1話は1時間スペシャル）",
         "streaming": "Netflixで1月6日23:00から地上波同時・先行配信。そのほかの配信サイトは順次配信予定で、サービス名は未発表（2026年12月10日時点）",
         "services": ["netflix"],
@@ -881,6 +890,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "ヒストリエ",
+        "slug": "historie",
+        "fastest": "Prime Video（1月8日25:53から最速配信）",
+        "conclusion": "最速はPrime Video。他のサービスは1月13日から順次なので、早く見たいならPrime Video",
         "broadcast": "2027年1月8日（金）25:23〜 MBS・TBS系「アニメイズム」枠ほか（初回は2話連続放送）",
         "streaming": "Prime Videoで1月8日25:53から最速配信。そのほかの配信プラットフォームは1月13日25:53から順次配信開始で、サービス名は公式サイトで未公表（2026年12月10日時点）",
         "services": ["amazon-prime-video"],
@@ -890,6 +902,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "ひらやすみ",
+        "slug": "hirayasumi",
+        "fastest": "Netflix・U-NEXT（放送終了後の深夜1:15から配信）",
+        "conclusion": "配信はNetflixとU-NEXTの2サービスだけ。どちらかに入っていれば見れる",
         "broadcast": "2027年1月9日（土）23:45〜 NHK総合",
         "streaming": "Netflix・U-NEXTで、放送終了後の深夜1:15から配信",
         "services": ["netflix", "u-next"],
@@ -900,6 +915,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "あかね噺 第2期",
+        "slug": "akane-banashi-2",
+        "fastest": "ABEMA・Netflix（1月10日0:00から先行配信）",
+        "conclusion": "ABEMAならクール中ずっと無料で見れる。お金をかけずに追うならABEMA",
         "broadcast": "2027年1月9日（土）23:30〜 テレビ朝日系「IMAnimation」枠",
         "streaming": "ABEMA・Netflixで1月10日（日）0:00から先行配信（ABEMAはクール中、最新話まで全話無料）。そのほかの配信プラットフォームも順次配信予定だが、開始日時は未発表（2026年12月10日時点）",
         "services": ["abema-premium", "netflix"],
@@ -910,6 +928,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
+        "slug": "mashle-sanma-taiso",
+        "fastest": "未確認（ABEMA・dアニメストアほか各配信プラットフォームで順次配信開始と発表済み。開始日時の詳細は2026年12月10日時点で未公表）",
+        "conclusion": "配信が確認できているのはABEMAとdアニメストア。開始日時の詳細は未確認",
         "broadcast": "2027年1月9日（土）24:00〜 TOKYO MX・BS11ほか",
         "streaming": "ABEMA・dアニメストアほか各配信プラットフォームで順次配信開始。そのほかのサービス名は公式発表で未公表（2026年12月10日時点）",
         "services": ["abema-premium", "d-anime-store"],
@@ -920,6 +941,9 @@ WINTER_2027_WORKS = [
     },
     {
         "title": "SAKAMOTO DAYS 第2期",
+        "slug": "sakamoto-days-2",
+        "fastest": "Netflix（第1話をTV放送と同時に先行配信）",
+        "conclusion": "第1話を最速で見るならNetflix。DMM TVでもTV放送後に順次見れる",
         "broadcast": "2027年1月18日（月）24:00〜 テレ東系",
         "streaming": "Netflixで第1話を先行配信（第1話のみTV放送と同時配信）。DMM TV・dアニメストア・U-NEXT・Prime Video・Hulu・Disney+・ABEMAなどでも、TV放送後に順次配信（公式サイトの配信先一覧より）",
         "services": ["netflix", "dmm-tv", "d-anime-store", "u-next", "amazon-prime-video", "hulu", "disney-plus", "abema-premium"],
@@ -944,6 +968,7 @@ def build_hub_page(by_slug):
             f"<p style=\"margin:6px 0 0;\"><strong>放送開始：</strong>{esc(w['broadcast'])}</p>"
             f"<p style=\"margin:6px 0 0;\"><strong>配信：</strong>{esc(w['streaming'])}</p>"
             f'<p class="meta" style="font-size:13px;color:var(--sub);">サービス詳細：{links}</p>'
+            f'<p style="margin:8px 0 0;"><a href="{SITE_URL}season/2027-winter/{w["slug"]}/">「{esc(w["title"])}」の配信ページを見る →</a></p>'
             "</article>"
         )
 
@@ -1003,6 +1028,133 @@ def build_hub_page(by_slug):
     )
 
 
+def build_winter_work_page(w, by_slug):
+    """2027年冬アニメ ハブ配下の作品別ページ（season/2027-winter/<slug>/）。
+
+    掲載内容は WINTER_2027_WORKS の公式確認済みデータのみ。
+    結論1行（conclusion）と最速配信（fastest）も同データから引いた事実ベース。
+    """
+    hub_url = f"{SITE_URL}season/2027-winter/"
+    page_path = f"season/2027-winter/{w['slug']}/"
+
+    spec_rows = (
+        f"<tr><th>放送開始</th><td>{esc(w['broadcast'])}</td></tr>"
+        f"<tr><th>配信</th><td>{esc(w['streaming'])}</td></tr>"
+        f"<tr><th>最速配信</th><td>{esc(w['fastest'])}</td></tr>"
+    )
+
+    svc_rows = []
+    buttons = []
+    for slug in w["services"]:
+        if slug not in by_slug:
+            continue
+        s = by_slug[slug]
+        svc_rows.append(
+            "<tr>"
+            f'<th><a href="{SITE_URL}service/{slug}/">{esc(s["name"])}</a></th>'
+            f'<td class="price">{esc(s["price_monthly"])}</td>'
+            f"<td>{esc(s['free_trial'])}</td>"
+            "</tr>"
+        )
+        btn = affiliate_button(s)
+        if btn:
+            buttons.append(btn)
+    svc_table = (
+        '<div class="table-wrap"><table class="compare">'
+        "<thead><tr><th>サービス</th><th>月額料金（税込）</th><th>無料期間</th></tr></thead>"
+        f"<tbody>{''.join(svc_rows)}</tbody></table></div>"
+    )
+
+    # FAQ: 確認済みデータ（配信文章・最速・各社の無料期間）からのみ組み立てる。
+    trial_names = [
+        by_slug[slug]["name"]
+        for slug in w["services"]
+        if slug in by_slug
+        and not str(by_slug[slug]["free_trial"]).startswith(("なし", "未確認"))
+    ]
+    if trial_names:
+        q_free = (
+            f"見放題で配信しているサービスのうち、{'、'.join(trial_names)}には無料トライアルがあります。"
+            "トライアル期間中は月額料金なしで視聴できます。"
+            "無料トライアルがないサービスでも、この作品を配信している場合があります（詳しくは上の表をご覧ください）。"
+        )
+    else:
+        q_free = (
+            "見放題で配信しているサービスには、現在無料トライアルがありません"
+            f"（{HUB_DATA_AS_OF}）。"
+        )
+    if w["slug"] == "akane-banashi-2":
+        q_free += "なおABEMAでは、この作品をクール中ずっと無料で配信します（公式発表）。"
+    faq_items = [
+        (f"「{w['title']}」はどこで見れますか？", w["streaming"]),
+        (f"「{w['title']}」を最速で見れるのはどこですか？", w["fastest"]),
+        (f"「{w['title']}」を無料で見る方法はありますか？", q_free),
+    ]
+    faq_html = "".join(
+        f"<h3>Q. {esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq_items
+    )
+
+    others = [o for o in WINTER_2027_WORKS if o["slug"] != w["slug"]]
+    others_items = "".join(
+        f'<li><a href="{hub_url}{o["slug"]}/">「{esc(o["title"])}」はどこで見れる？</a></li>'
+        for o in others
+    )
+
+    body = f"""
+  {breadcrumb([("トップ", SITE_URL), ("2027年冬アニメ見放題配信まとめ", hub_url), (f"「{w['title']}」はどこで見れる？", None)])}
+  <article class="card">
+    <p class="category">2027年冬アニメ 作品の配信情報</p>
+    <h2>結論</h2>
+    <p><strong>{esc(w['conclusion'])}</strong></p>
+    <h3>放送・配信情報（{HUB_DATA_AS_OF}）</h3>
+    <div class="table-wrap"><table class="spec"><tbody>{spec_rows}</tbody></table></div>
+    <h3>見放題で見れるサービス</h3>
+    {svc_table}
+    <p class="table-note">料金・無料期間は{DATA_AS_OF}の各社公式発表に基づきます。配信スケジュールは変更になる場合があります。最新情報は各作品・各サービスの公式サイトでご確認ください。</p>
+    {''.join(buttons)}
+    <p style="margin-top:22px;"><a href="{hub_url}">← 2027年冬アニメ見放題配信まとめ（ハブ）に戻る</a></p>
+  </article>
+  <section class="sec">
+    {sec_head("よくある質問", "teal")}
+    <div class="card">{faq_html}</div>
+  </section>
+  <section class="card">
+    <h2>ほかの2027年冬アニメの配信情報</h2>
+    <ul class="work-list">{others_items}</ul>
+    <p><a href="{hub_url}">2027年冬アニメ見放題配信まとめ（ハブ）を見る →</a></p>
+  </section>
+"""
+    structured = [
+        breadcrumb_ld(
+            [
+                ("トップ", SITE_URL),
+                ("2027年冬アニメ見放題配信まとめ", hub_url),
+                (f"「{w['title']}」はどこで見れる？", SITE_URL + page_path),
+            ]
+        ),
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in faq_items
+            ],
+        },
+    ]
+    return render_page(
+        f"「{w['title']}」はどこで見れる？配信サービスまとめ｜{SITE_NAME}",
+        f"2027年冬アニメ「{w['title']}」の配信情報を公式発表ベースでまとめました。放送開始日、見放題で見れるサービス、最速配信はどこかを確認できます。結論：{w['conclusion']}",
+        page_path,
+        body,
+        structured=structured,
+        h1_text=f"「{w['title']}」はどこで見れる？",
+    )
+
+
 def main():
     with SERVICES_FILE.open("r", encoding="utf-8") as f:
         services = json.load(f)
@@ -1019,6 +1171,10 @@ def main():
         pages.append((f"service/{s['slug']}/", build_service_page(s, services, works)))
     pages.append(("privacy/", build_privacy_page()))
     pages.append(("season/2027-winter/", build_hub_page(by_slug)))
+    for w in WINTER_2027_WORKS:
+        pages.append(
+            (f"season/2027-winter/{w['slug']}/", build_winter_work_page(w, by_slug))
+        )
     for w in works:
         pages.append((f"work/{w['slug']}/", build_work_page(w, by_slug, works, services)))
 
