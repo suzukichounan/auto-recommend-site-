@@ -471,7 +471,7 @@ def build_top(services, works, by_slug):
     <div class="card">
       <p class="category">2027年冬アニメ</p>
       <h3 style="border:none;padding:0;margin-top:10px;">2027年冬アニメはどこで見れる？</h3>
-      <p>2027年1月開始の注目作8作品の配信先を、公式発表ベースでまとめました。</p>
+      <p>2027年1月開始の注目作9作品の配信先を、公式発表ベースでまとめました。</p>
       <p><a href="{SITE_URL}season/2027-winter/">2027年冬アニメ見放題配信まとめを見る →</a></p>
     </div>
   </section>
@@ -844,9 +844,9 @@ def build_work_page(w, by_slug, works, services):
 
 # ===== 2027年冬アニメ ハブページ =====
 # 配信情報は各作品の公式サイト・公式発表で確認したものだけを掲載する。
-# 確認日: 2026年12月10日。出典は各エントリの sources に記録（ページには表示しない）。
+# 確認日: 2026年12月13日。出典は各エントリの sources に記録（ページには表示しない）。
 # 並び順は放送開始日順（読者が放送スケジュール順に追えるようにするため）。
-HUB_DATA_AS_OF = "2026年12月10日時点"
+HUB_DATA_AS_OF = "2026年12月13日時点"
 
 WINTER_2027_WORKS = [
     {
@@ -940,6 +940,19 @@ WINTER_2027_WORKS = [
         ],
     },
     {
+        "title": "シャングリラ・フロンティア 3rd Season",
+        "slug": "shangri-la-frontier-3rd",
+        "fastest": "ABEMA・Prime Video・DMM TV・dアニメストア・Netflix・U-NEXTなど（1月10日17:30から順次配信開始）",
+        "conclusion": "配信先は22サービスと幅広い。DMM TVでも放送当日の17:30から見れる",
+        "broadcast": "2027年1月10日（日）17:00〜 MBS/TBS系全国28局ネット「日5」枠（連続2クール）",
+        "streaming": "1月10日（日）17:30から、ABEMA・Amazon Prime Video・DMM TV・dアニメストア・FOD・Hulu・Lemino・Netflix・TELASA・TVer・U-NEXT・ディズニープラスなど22サービスで順次配信開始（公式サイトの配信先一覧より）",
+        "services": ["abema-premium", "amazon-prime-video", "dmm-tv", "d-anime-store", "hulu", "netflix", "u-next", "disney-plus"],
+        "sources": [
+            "https://anime.shangrilafrontier.com/ （公式サイト：放送・配信情報。1/10 17:00放送開始、17:30順次配信開始、配信22サービス一覧）",
+            "SPICE 2026-12-08（公式発表：メインPV公開、OP/ED、配信情報）",
+        ],
+    },
+    {
         "title": "SAKAMOTO DAYS 第2期",
         "slug": "sakamoto-days-2",
         "fastest": "Netflix（第1話をTV放送と同時に先行配信）",
@@ -979,7 +992,7 @@ def build_hub_page(by_slug):
   <section class="sec">
     {sec_head("DMM TVで見れる2027年冬アニメ", "teal")}
     <div class="card">
-      <p>この8作品のうち、公式発表でDMM TVでの配信が確認できたのは次の作品です（{HUB_DATA_AS_OF}）。</p>
+      <p>この9作品のうち、公式発表でDMM TVでの配信が確認できたのは次の作品です（{HUB_DATA_AS_OF}）。</p>
       <ul>{dmm_items}</ul>
       <p class="table-note">DMM TVの月額料金は{esc(dmm['price_monthly'])}、無料期間は{esc(dmm['free_trial'])}です（{DATA_AS_OF}）。</p>
       {affiliate_button(dmm)}
@@ -989,7 +1002,7 @@ def build_hub_page(by_slug):
     body = f"""
   {breadcrumb([("トップ", SITE_URL), ("2027年冬アニメはどこで見れる？見放題配信まとめ", None)])}
   <div class="card lead">
-    <p>2027年1月から始まる冬アニメのうち、注目作8作品について、<strong>各作品の公式サイト・公式発表で確認できた配信情報</strong>だけをまとめました（{HUB_DATA_AS_OF}）。</p>
+    <p>2027年1月から始まる冬アニメのうち、注目作9作品について、<strong>各作品の公式サイト・公式発表で確認できた配信情報</strong>だけをまとめました（{HUB_DATA_AS_OF}）。</p>
     <p>配信先は放送開始日順に並べています。公式発表で名前が出ていないサービスは「未確認」として載せていません（配信が決まっていないという意味ではありません）。発表が進み次第、随時更新します。</p>
   </div>
   <section class="sec">
@@ -1020,7 +1033,7 @@ def build_hub_page(by_slug):
     ]
     return render_page(
         f"2027年冬アニメはどこで見れる？見放題配信まとめ｜{SITE_NAME}",
-        "2027年1月開始の冬アニメ8作品（SAKAMOTO DAYS 第2期、入間くん if、ヒストリエほか）の配信サービスを、各作品の公式発表ベースでまとめました。放送開始日順に確認できます。",
+        "2027年1月開始の冬アニメ9作品（SAKAMOTO DAYS 第2期、シャングリラ・フロンティア 3rd Season、入間くん ifほか）の配信サービスを、各作品の公式発表ベースでまとめました。放送開始日順に確認できます。",
         "season/2027-winter/",
         body,
         structured=structured,
