@@ -12,7 +12,7 @@ SITE_URL = "https://suzukichounan.github.io/auto-recommend-site-/"
 SITE_NAME = "サブスク多すぎて選べないからアニメ特化で見る時用のメモ"
 SITE_TAGLINE = "アニメ見放題サービスの料金・作品数・無料期間を事実データで比較します。"
 GSV_META = "WrZyRp8m3nz5I-GorXWoi-pEZGwUzyVIQ-wghxEcWSU"
-DATA_AS_OF = "2026年11月4日時点"  # services.json の調査日
+DATA_AS_OF = "2026年12月20日時点"  # services.json の調査日
 WORKS_DATA_AS_OF = "2026年11月18日時点"  # works.json の8社配信状況の調査日
 WORKS_DATA_MONTH = "2026年11月時点"  # 配信状況の未確認を表すときの月単位の表記
 
