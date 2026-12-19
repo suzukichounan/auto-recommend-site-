@@ -357,6 +357,25 @@ def note_link(url, label):
     )
 
 
+# アニメ視聴数チェッカー（別ページ公開、サイトからの導線用）
+CHECKER_URL = (
+    "https://muse.ai/s/animeshi-ting-shu-tietuka-uxe7f6ubxbnfxg/"
+    "WTL_T5ycS7zj7q9dv3graBqWRRGWhv2mKyLUiWw6N_M"
+)
+
+
+def checker_section():
+    return f"""
+  <section class="sec">
+    <div class="card">
+      <p class="category">遊べるチェック</p>
+      <h3 style="border:none;padding:0;margin-top:10px;">アニメ視聴数チェッカー</h3>
+      <p>1999〜2026年 全4,762作品、あなたは何作品見た？見た作品をポチポチするだけで、AI判定つきの結果と称号が出ます。</p>
+      <p><a href="{CHECKER_URL}" target="_blank" rel="noopener">アニメ視聴数チェッカーで数えてみる →</a></p>
+    </div>
+  </section>"""
+
+
 # 目的別のおすすめ（事実ベースの編集セクション）
 PURPOSES = [
     {
@@ -474,7 +493,7 @@ def build_top(services, works, by_slug):
       <p>2027年1月開始の注目作9作品の配信先を、公式発表ベースでまとめました。</p>
       <p><a href="{SITE_URL}season/2027-winter/">2027年冬アニメ見放題配信まとめを見る →</a></p>
     </div>
-  </section>
+  </section>{checker_section()}
   <section class="sec">
     {sec_head("アニメ見放題サービス 比較表", "", "料金は税込")}
     {table}
@@ -1015,7 +1034,7 @@ def build_hub_page(by_slug):
       <h2 style="margin-top:0;">サービス選びに迷ったら</h2>
       <p>冬アニメ以外の作品も含めてサービスを比べたい場合は、主要8サービスを料金・無料期間・作品数で並べた<a href="{SITE_URL}">トップの比較表</a>をご覧ください。</p>
     </div>
-  </section>
+  </section>{checker_section()}
 """
     structured = [
         breadcrumb_ld(
