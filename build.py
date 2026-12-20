@@ -922,9 +922,9 @@ def build_work_page(w, by_slug, works, services):
 
 # ===== 2027年冬アニメ ハブページ =====
 # 配信情報は各作品の公式サイト・公式発表で確認したものだけを掲載する。
-# 確認日: 2026年12月13日。出典は各エントリの sources に記録（ページには表示しない）。
+# 確認日: 2026年12月20日。出典は各エントリの sources に記録（ページには表示しない）。
 # 並び順は放送開始日順（読者が放送スケジュール順に追えるようにするため）。
-HUB_DATA_AS_OF = "2026年12月13日時点"
+HUB_DATA_AS_OF = "2026年12月20日時点"
 
 WINTER_2027_WORKS = [
     {
@@ -1034,12 +1034,13 @@ WINTER_2027_WORKS = [
         "title": "SAKAMOTO DAYS 第2期",
         "slug": "sakamoto-days-2",
         "fastest": "Netflix（第1話をTV放送と同時に先行配信）",
-        "conclusion": "第1話を最速で見るならNetflix。DMM TVでもTV放送後に順次見れる",
+        "conclusion": "お金をかけずに追うならABEMA（クール中は最新話まで全話無料）。第1話の最速はNetflixで、ほかの冬アニメとまとめて見るならDMM TVでも順次見れる",
         "broadcast": "2027年1月18日（月）24:00〜 テレ東系",
-        "streaming": "Netflixで第1話を先行配信（第1話のみTV放送と同時配信）。DMM TV・dアニメストア・U-NEXT・Prime Video・Hulu・Disney+・ABEMAなどでも、TV放送後に順次配信（公式サイトの配信先一覧より）",
+        "streaming": "ABEMAアニメチャンネルで1月18日24:30から毎週月曜に無料放送（クール中は最新話まで全話無料。第1期も2026年12月21日24:30から2027年1月18日24:30まで全話無料）。Netflixでは第1話を先行配信（第1話のみTV放送と同時配信）。DMM TV・dアニメストア・U-NEXT・Prime Video・Hulu・Disney+などでも、TV放送後に順次配信（公式サイトの配信先一覧より）",
         "services": ["netflix", "dmm-tv", "d-anime-store", "u-next", "amazon-prime-video", "hulu", "disney-plus", "abema-premium"],
         "sources": [
             "https://sakamotodays.jp/onair/ （公式サイト ON AIR）",
+            "https://prtimes.jp/main/html/rd/p/000004434.000064643.html （ABEMA公式発表：無料放送・第1期全話無料）",
         ],
     },
 ]
@@ -1176,6 +1177,8 @@ def build_winter_work_page(w, by_slug):
         )
     if w["slug"] == "akane-banashi-2":
         q_free += "なおABEMAでは、この作品をクール中ずっと無料で配信します（公式発表）。"
+    if w["slug"] == "sakamoto-days-2":
+        q_free += "なおABEMAアニメチャンネルでは、2027年1月18日24:30から毎週月曜に無料放送し、クール中は最新話まで全話無料で見れます。第1期も2026年12月21日24:30から2027年1月18日24:30まで全話無料です（公式発表）。"
     faq_items = [
         (f"「{w['title']}」はどこで見れますか？", w["streaming"]),
         (f"「{w['title']}」を最速で見れるのはどこですか？", w["fastest"]),
