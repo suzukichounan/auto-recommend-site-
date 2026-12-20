@@ -1,5 +1,6 @@
 import json
 import html
+import shutil
 from pathlib import Path
 from datetime import date
 
@@ -357,11 +358,8 @@ def note_link(url, label):
     )
 
 
-# アニメ視聴数チェッカー（別ページ公開、サイトからの導線用）
-CHECKER_URL = (
-    "https://muse.ai/s/animeshi-ting-shu-tietuka-uxe7f6ubxbnfxg/"
-    "WTL_T5ycS7zj7q9dv3graBqWRRGWhv2mKyLUiWw6N_M"
-)
+# アニメ視聴数チェッカー（サイト内 checker/ ページ。ソースは checker.html）
+CHECKER_URL = SITE_URL + "checker/"
 
 
 def checker_section():
@@ -371,7 +369,7 @@ def checker_section():
       <p class="category">遊べるチェック</p>
       <h3 style="border:none;padding:0;margin-top:10px;">アニメ視聴数チェッカー</h3>
       <p>1999〜2026年 全4,762作品、あなたは何作品見た？見た作品をポチポチするだけで、AI判定つきの結果と称号が出ます。</p>
-      <p><a href="{CHECKER_URL}" target="_blank" rel="noopener">アニメ視聴数チェッカーで数えてみる →</a></p>
+      <p><a href="{CHECKER_URL}">アニメ視聴数チェッカーで数えてみる →</a></p>
     </div>
   </section>"""
 
@@ -1219,6 +1217,14 @@ def main():
         out.write_text(page_html, encoding="utf-8")
         print(f"生成しました: {out}")
 
+    # チェッカー単体HTMLを public/checker/index.html へ配置（再ビルドでも残る）
+    checker_src = ROOT / "checker.html"
+    if checker_src.exists():
+        checker_out = OUTPUT_DIR / "checker" / "index.html"
+        checker_out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(checker_src, checker_out)
+        print(f"生成しました: {checker_out}")
+
     robots = OUTPUT_DIR / "robots.txt"
     robots.write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n",
@@ -1229,7 +1235,7 @@ def main():
     today = date.today().isoformat()
     urls = "\n".join(
         f"  <url>\n    <loc>{SITE_URL}{path}</loc>\n    <lastmod>{today}</lastmod>\n  </url>"
-        for path, _ in pages
+        for path, _ in pages + [("checker/", "")]
     )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
