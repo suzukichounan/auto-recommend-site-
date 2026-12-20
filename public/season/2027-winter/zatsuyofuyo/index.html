@@ -65,7 +65,7 @@ a { color: var(--coral-dark); }
 .hero.compact p { margin-top: 4px; font-size: 13.5px; }
 
 /* ---------- セクション見出し ---------- */
-section.sec { margin-top: 46px; }
+section.sec { margin-top: 36px; }
 .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .sec-bar { width: 10px; height: 30px; border-radius: 6px; background: var(--coral); flex: none; }
 .sec-bar.teal { background: var(--teal); }
@@ -126,11 +126,13 @@ table.compare, table.spec {
     border-collapse: collapse; width: 100%;
     font-size: 14px; line-height: 1.7;
 }
-table.compare { min-width: 760px; }
+table.compare { min-width: 620px; }
 table.compare th, table.compare td,
 table.spec th, table.spec td {
-    padding: 12px 14px; text-align: left; vertical-align: top;
+    padding: 10px 14px; text-align: left; vertical-align: top;
 }
+table.compare th, table.compare td { vertical-align: middle; }
+table.compare td.num { white-space: nowrap; }
 table.compare thead th {
     background: #fff1e8; color: var(--coral-dark); font-weight: 800;
     font-size: 13px; letter-spacing: .05em; white-space: nowrap;
@@ -182,6 +184,26 @@ table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: none; 
 .work-list { margin: 0; padding-left: 20px; }
 .work-list li { margin-bottom: 8px; }
 
+/* ---------- トップの導線カード（冬アニメ／チェッカー並列） ---------- */
+.promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.promo-grid .card { margin-bottom: 0; }
+.promo-card h3 { border: none; padding: 0; margin: 10px 0 6px; font-size: 19px; }
+.promo-card p { margin: 0; font-size: 14px; }
+.promo-card .promo-link { margin-top: 10px; font-weight: 800; }
+
+/* ---------- サービス一覧（コンパクト行） ---------- */
+.svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.svc-row {
+    display: block; background: var(--card); border: 2px solid var(--line);
+    border-radius: 16px; padding: 14px 18px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 6px 16px rgba(43,35,32,.05);
+}
+.svc-row:hover { border-color: var(--coral); }
+.svc-row .svc-row-head { display: flex; align-items: baseline; gap: 10px; }
+.svc-row .svc-row-name { font-weight: 900; font-size: 16px; }
+.svc-row .svc-row-price { margin-left: auto; font-weight: 900; color: var(--coral-dark); white-space: nowrap; }
+.svc-row .svc-row-summary { display: block; margin-top: 2px; font-size: 13px; color: var(--sub); line-height: 1.6; }
+
 /* ---------- フッター ---------- */
 footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
 .foot-inner { padding: 26px 0 40px; font-size: 12.5px; }
@@ -196,6 +218,7 @@ footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
     .hero.compact { padding: 18px 20px; }
     .hero.compact h1 { font-size: 20px; }
     .cards { grid-template-columns: 1fr; }
+    .promo-grid, .svc-list { grid-template-columns: 1fr; }
     .sec-sub { display: none; }
     .card { padding: 20px; }
     .lead { padding: 20px; }
@@ -220,7 +243,7 @@ footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
     <h3>放送・配信情報（2026年12月13日時点）</h3>
     <div class="table-wrap"><table class="spec"><tbody><tr><th>放送開始</th><td>2027年1月4日（月）22:00〜 TOKYO MX・MBS・BS11ほか全国約20局</td></tr><tr><th>配信</th><td>Netflixで第1話・第2話を同時配信（第2話以降は地上波先行配信）。U-NEXT・dアニメストア・Prime Video・ABEMAなどでも、第1話から地上波最速放送と同時配信</td></tr><tr><th>最速配信</th><td>Netflix（第1話・第2話を同時配信し、第2話以降は地上波先行配信）</td></tr></tbody></table></div>
     <h3>見放題で見れるサービス</h3>
-    <div class="table-wrap"><table class="compare"><thead><tr><th>サービス</th><th>月額料金（税込）</th><th>無料期間</th></tr></thead><tbody><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/netflix/">Netflix</a></th><td class="price">990円〜</td><td>なし</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/u-next/">U-NEXT</a></th><td class="price">2,189円〜</td><td>31日間</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/d-anime-store/">dアニメストア</a></th><td class="price">660円〜</td><td>初回31日間無料（ブラウザ入会。アプリ入会は14日間無料）</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/amazon-prime-video/">Amazonプライム・ビデオ（Amazonプライム）</a></th><td class="price">600円</td><td>30日間（Prime Studentは6か月間）</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/abema-premium/">ABEMAプレミアム</a></th><td class="price">680円〜</td><td>未確認（公式に明記なし）</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="compare"><thead><tr><th>サービス</th><th>月額料金（税込）</th><th>無料期間</th></tr></thead><tbody><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/netflix/">Netflix</a></th><td class="price">990円〜</td><td class="num">なし</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/u-next/">U-NEXT</a></th><td class="price">2,189円〜</td><td class="num">31日間</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/d-anime-store/">dアニメストア</a></th><td class="price">660円〜</td><td class="num">31日間</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/amazon-prime-video/">Amazonプライム・ビデオ</a></th><td class="price">600円</td><td class="num">30日間</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/abema-premium/">ABEMAプレミアム</a></th><td class="price">680円〜</td><td class="num">未確認</td></tr></tbody></table></div>
     <p class="table-note">料金・無料期間は2026年12月20日時点の各社公式発表に基づきます。配信スケジュールは変更になる場合があります。最新情報は各作品・各サービスの公式サイトでご確認ください。</p>
     
     <p style="margin-top:22px;"><a href="https://suzukichounan.github.io/auto-recommend-site-/season/2027-winter/">← 2027年冬アニメ見放題配信まとめ（ハブ）に戻る</a></p>

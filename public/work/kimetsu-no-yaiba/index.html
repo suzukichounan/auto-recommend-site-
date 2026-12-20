@@ -65,7 +65,7 @@ a { color: var(--coral-dark); }
 .hero.compact p { margin-top: 4px; font-size: 13.5px; }
 
 /* ---------- セクション見出し ---------- */
-section.sec { margin-top: 46px; }
+section.sec { margin-top: 36px; }
 .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .sec-bar { width: 10px; height: 30px; border-radius: 6px; background: var(--coral); flex: none; }
 .sec-bar.teal { background: var(--teal); }
@@ -126,11 +126,13 @@ table.compare, table.spec {
     border-collapse: collapse; width: 100%;
     font-size: 14px; line-height: 1.7;
 }
-table.compare { min-width: 760px; }
+table.compare { min-width: 620px; }
 table.compare th, table.compare td,
 table.spec th, table.spec td {
-    padding: 12px 14px; text-align: left; vertical-align: top;
+    padding: 10px 14px; text-align: left; vertical-align: top;
 }
+table.compare th, table.compare td { vertical-align: middle; }
+table.compare td.num { white-space: nowrap; }
 table.compare thead th {
     background: #fff1e8; color: var(--coral-dark); font-weight: 800;
     font-size: 13px; letter-spacing: .05em; white-space: nowrap;
@@ -182,6 +184,26 @@ table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: none; 
 .work-list { margin: 0; padding-left: 20px; }
 .work-list li { margin-bottom: 8px; }
 
+/* ---------- トップの導線カード（冬アニメ／チェッカー並列） ---------- */
+.promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.promo-grid .card { margin-bottom: 0; }
+.promo-card h3 { border: none; padding: 0; margin: 10px 0 6px; font-size: 19px; }
+.promo-card p { margin: 0; font-size: 14px; }
+.promo-card .promo-link { margin-top: 10px; font-weight: 800; }
+
+/* ---------- サービス一覧（コンパクト行） ---------- */
+.svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.svc-row {
+    display: block; background: var(--card); border: 2px solid var(--line);
+    border-radius: 16px; padding: 14px 18px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 6px 16px rgba(43,35,32,.05);
+}
+.svc-row:hover { border-color: var(--coral); }
+.svc-row .svc-row-head { display: flex; align-items: baseline; gap: 10px; }
+.svc-row .svc-row-name { font-weight: 900; font-size: 16px; }
+.svc-row .svc-row-price { margin-left: auto; font-weight: 900; color: var(--coral-dark); white-space: nowrap; }
+.svc-row .svc-row-summary { display: block; margin-top: 2px; font-size: 13px; color: var(--sub); line-height: 1.6; }
+
 /* ---------- フッター ---------- */
 footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
 .foot-inner { padding: 26px 0 40px; font-size: 12.5px; }
@@ -196,6 +218,7 @@ footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
     .hero.compact { padding: 18px 20px; }
     .hero.compact h1 { font-size: 20px; }
     .cards { grid-template-columns: 1fr; }
+    .promo-grid, .svc-list { grid-template-columns: 1fr; }
     .sec-sub { display: none; }
     .card { padding: 20px; }
     .lead { padding: 20px; }
@@ -216,10 +239,10 @@ footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
   <article class="card">
     <p class="category">作品の配信情報</p>
     <h2>配信状況</h2>
-    <p>「鬼滅の刃」の配信状況は以下のとおりです（2026年11月18日時点）。見放題・レンタル・無料見逃しの区別もあわせて確認できます。</p>
+    <p>「鬼滅の刃」の配信状況は以下のとおりです（2026年11月18日時点）。見放題・レンタル・無料見逃しの区別もあわせて確認できます。「未確認」は見放題配信を確認できていないサービスです。</p>
     <div class="table-wrap"><table class="compare">
       <thead><tr><th>サービス</th><th>月額料金（税込）</th><th>無料期間</th><th>配信状況</th></tr></thead>
-      <tbody><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/dmm-tv/">DMM TV（DMMプレミアム）</a></th><td class="price">550円〜</td><td>14日間</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/d-anime-store/">dアニメストア</a></th><td class="price">660円〜</td><td>初回31日間無料（ブラウザ入会。アプリ入会は14日間無料）</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/u-next/">U-NEXT</a></th><td class="price">2,189円〜</td><td>31日間</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/amazon-prime-video/">Amazonプライム・ビデオ（Amazonプライム）</a></th><td class="price">600円</td><td>30日間（Prime Studentは6か月間）</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/netflix/">Netflix</a></th><td class="price">990円〜</td><td>なし</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/hulu/">Hulu</a></th><td class="price">1,320円〜</td><td>なし（2週間無料トライアルは2023年8月30日に終了。キャンペーン等で付与される場合あり）</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/disney-plus/">Disney+（ディズニープラス）</a></th><td class="price">1,250円〜</td><td>なし</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/abema-premium/">ABEMAプレミアム</a></th><td class="price">680円〜</td><td>未確認（公式に明記なし）</td><td>見放題あり</td></tr></tbody>
+      <tbody><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/dmm-tv/">DMM TV</a></th><td class="price">550円〜</td><td class="num">14日間</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/d-anime-store/">dアニメストア</a></th><td class="price">660円〜</td><td class="num">31日間</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/u-next/">U-NEXT</a></th><td class="price">2,189円〜</td><td class="num">31日間</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/amazon-prime-video/">Amazonプライム・ビデオ</a></th><td class="price">600円</td><td class="num">30日間</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/netflix/">Netflix</a></th><td class="price">990円〜</td><td class="num">なし</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/hulu/">Hulu</a></th><td class="price">1,320円〜</td><td class="num">なし</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/disney-plus/">Disney+</a></th><td class="price">1,250円〜</td><td class="num">なし</td><td>見放題あり</td></tr><tr><th><a href="https://suzukichounan.github.io/auto-recommend-site-/service/abema-premium/">ABEMAプレミアム</a></th><td class="price">680円〜</td><td class="num">未確認</td><td>見放題あり</td></tr></tbody>
     </table></div>
     <p class="note">竈門炭治郎 立志編から柱稽古編まで、テレビアニメ全5編が見放題対象です。</p>
     <a class="button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fpremium.dmm.com%2F&amp;af_id=butterblack-003&amp;ch=link_tool&amp;ch_id=link" rel="nofollow sponsored noopener" target="_blank">DMM TV（DMMプレミアム）の公式サイトを見る →</a>

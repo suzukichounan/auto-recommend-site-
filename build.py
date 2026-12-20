@@ -71,7 +71,7 @@ a { color: var(--coral-dark); }
 .hero.compact p { margin-top: 4px; font-size: 13.5px; }
 
 /* ---------- セクション見出し ---------- */
-section.sec { margin-top: 46px; }
+section.sec { margin-top: 36px; }
 .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .sec-bar { width: 10px; height: 30px; border-radius: 6px; background: var(--coral); flex: none; }
 .sec-bar.teal { background: var(--teal); }
@@ -132,11 +132,13 @@ table.compare, table.spec {
     border-collapse: collapse; width: 100%;
     font-size: 14px; line-height: 1.7;
 }
-table.compare { min-width: 760px; }
+table.compare { min-width: 620px; }
 table.compare th, table.compare td,
 table.spec th, table.spec td {
-    padding: 12px 14px; text-align: left; vertical-align: top;
+    padding: 10px 14px; text-align: left; vertical-align: top;
 }
+table.compare th, table.compare td { vertical-align: middle; }
+table.compare td.num { white-space: nowrap; }
 table.compare thead th {
     background: #fff1e8; color: var(--coral-dark); font-weight: 800;
     font-size: 13px; letter-spacing: .05em; white-space: nowrap;
@@ -188,6 +190,26 @@ table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: none; 
 .work-list { margin: 0; padding-left: 20px; }
 .work-list li { margin-bottom: 8px; }
 
+/* ---------- トップの導線カード（冬アニメ／チェッカー並列） ---------- */
+.promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.promo-grid .card { margin-bottom: 0; }
+.promo-card h3 { border: none; padding: 0; margin: 10px 0 6px; font-size: 19px; }
+.promo-card p { margin: 0; font-size: 14px; }
+.promo-card .promo-link { margin-top: 10px; font-weight: 800; }
+
+/* ---------- サービス一覧（コンパクト行） ---------- */
+.svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.svc-row {
+    display: block; background: var(--card); border: 2px solid var(--line);
+    border-radius: 16px; padding: 14px 18px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 6px 16px rgba(43,35,32,.05);
+}
+.svc-row:hover { border-color: var(--coral); }
+.svc-row .svc-row-head { display: flex; align-items: baseline; gap: 10px; }
+.svc-row .svc-row-name { font-weight: 900; font-size: 16px; }
+.svc-row .svc-row-price { margin-left: auto; font-weight: 900; color: var(--coral-dark); white-space: nowrap; }
+.svc-row .svc-row-summary { display: block; margin-top: 2px; font-size: 13px; color: var(--sub); line-height: 1.6; }
+
 /* ---------- フッター ---------- */
 footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
 .foot-inner { padding: 26px 0 40px; font-size: 12.5px; }
@@ -202,6 +224,7 @@ footer.site { margin-top: 56px; background: var(--ink); color: #e8ded9; }
     .hero.compact { padding: 18px 20px; }
     .hero.compact h1 { font-size: 20px; }
     .cards { grid-template-columns: 1fr; }
+    .promo-grid, .svc-list { grid-template-columns: 1fr; }
     .sec-sub { display: none; }
     .card { padding: 20px; }
     .lead { padding: 20px; }
@@ -362,15 +385,19 @@ def note_link(url, label):
 CHECKER_URL = SITE_URL + "checker/"
 
 
+def checker_card():
+    return f"""
+    <div class="card promo-card">
+      <p class="category">遊べるチェック</p>
+      <h3>アニメ視聴数チェッカー</h3>
+      <p>1999〜2026年 全4,762作品、あなたは何作品見た？ポチポチするだけでAI判定と称号が出ます。</p>
+      <p class="promo-link"><a href="{CHECKER_URL}">数えてみる →</a></p>
+    </div>"""
+
+
 def checker_section():
     return f"""
-  <section class="sec">
-    <div class="card">
-      <p class="category">遊べるチェック</p>
-      <h3 style="border:none;padding:0;margin-top:10px;">アニメ視聴数チェッカー</h3>
-      <p>1999〜2026年 全4,762作品、あなたは何作品見た？見た作品をポチポチするだけで、AI判定つきの結果と称号が出ます。</p>
-      <p><a href="{CHECKER_URL}">アニメ視聴数チェッカーで数えてみる →</a></p>
-    </div>
+  <section class="sec">{checker_card()}
   </section>"""
 
 
@@ -412,6 +439,38 @@ TABLE_BADGES = {
     "d-anime-store": ("作品数が多い", "badge-count"),
 }
 
+# 比較表用の短い表記。services.json の長文（括弧内の条件説明など）をそのまま
+# 表に入れると行が縦に伸びて空白が目立つため、表では要点だけを出す。
+# 条件の詳細は各サービスページのスペック表に全文が残る。
+COMPARE_NAME = {
+    "dmm-tv": "DMM TV",
+    "amazon-prime-video": "Amazonプライム・ビデオ",
+    "disney-plus": "Disney+",
+}
+COMPARE_SHORT = {
+    # slug: (無料期間, アニメ作品数, 同時視聴, ダウンロード)
+    "dmm-tv": ("14日間", "約6,800作品", "最大4台", "可"),
+    "d-anime-store": ("31日間", "7,400作品以上", "未確認", "可"),
+    "u-next": ("31日間", "約7,000作品", "最大4台", "可"),
+    "amazon-prime-video": ("30日間", "非公表", "最大3台", "可"),
+    "netflix": ("なし", "非公表", "最大4台", "可"),
+    "hulu": ("なし", "非公表", "最大4台", "可"),
+    "disney-plus": ("なし", "非公表", "最大4台", "可"),
+    "abema-premium": ("未確認", "非公表", "最大2台", "プレミアムのみ可"),
+}
+
+
+def cmp_name(s):
+    return COMPARE_NAME.get(s["slug"], s["name"])
+
+
+def cmp_short(s, index, key):
+    """比較表用の短い値。未登録のサービスは括弧内の説明を落として使う。"""
+    short = COMPARE_SHORT.get(s["slug"])
+    if short:
+        return short[index]
+    return str(s[key]).split("（")[0].strip()
+
 
 def build_top(services, works, by_slug):
     rows = []
@@ -422,12 +481,12 @@ def build_top(services, works, by_slug):
             badge = f'<span class="badge {cls}">{label}</span>'
         rows.append(
             "<tr>"
-            f'<th><a href="{SITE_URL}service/{s["slug"]}/">{esc(s["name"])}</a>{badge}</th>'
+            f'<th><a href="{SITE_URL}service/{s["slug"]}/">{esc(cmp_name(s))}</a>{badge}</th>'
             f'<td class="price">{esc(s["price_monthly"])}</td>'
-            f"<td>{esc(s['free_trial'])}</td>"
-            f"<td>{esc(s['anime_count'])}</td>"
-            f"<td>{esc(s['simultaneous'])}</td>"
-            f"<td>{esc(s['download'])}</td>"
+            f'<td class="num">{esc(cmp_short(s, 0, "free_trial"))}</td>'
+            f'<td class="num">{esc(cmp_short(s, 1, "anime_count"))}</td>'
+            f'<td class="num">{esc(cmp_short(s, 2, "simultaneous"))}</td>'
+            f'<td class="num">{esc(cmp_short(s, 3, "download"))}</td>'
             "</tr>"
         )
     table = (
@@ -456,12 +515,12 @@ def build_top(services, works, by_slug):
     cards = []
     for s in services:
         cards.append(
-            '<article class="card svc-card">'
-            f'<h3><a href="{SITE_URL}service/{s["slug"]}/">{esc(s["name"])}</a></h3>'
-            f'<p class="card-price">月額 <b>{esc(s["price_monthly"])}</b> ／ 無料期間 {esc(s["free_trial"])}</p>'
-            f"<p>{esc(s['summary'])}</p>"
-            f'<p class="meta">アニメ作品数：{esc(s["anime_count"])}</p>'
-            "</article>"
+            f'<a class="svc-row" href="{SITE_URL}service/{s["slug"]}/">'
+            '<span class="svc-row-head">'
+            f'<span class="svc-row-name">{esc(cmp_name(s))}</span>'
+            f'<span class="svc-row-price">月額{esc(s["price_monthly"])}</span></span>'
+            f'<span class="svc-row-summary">{esc(s["summary"])}</span>'
+            "</a>"
         )
 
     works_section = ""
@@ -485,18 +544,20 @@ def build_top(services, works, by_slug):
     <p>このページでは主要8サービスを、料金・無料期間・作品数といった同じ条件で並べました。数字はすべて各社の公式発表にもとづきます（{DATA_AS_OF}）。</p>
   </div>
   <section class="sec">
-    <div class="card">
-      <p class="category">2027年冬アニメ</p>
-      <h3 style="border:none;padding:0;margin-top:10px;">2027年冬アニメはどこで見れる？</h3>
-      <p>2027年1月開始の注目作9作品の配信先を、公式発表ベースでまとめました。</p>
-      <p><a href="{SITE_URL}season/2027-winter/">2027年冬アニメ見放題配信まとめを見る →</a></p>
-    </div>
-  </section>{checker_section()}
-  <section class="sec">
     {sec_head("アニメ見放題サービス 比較表", "", "料金は税込")}
     {table}
-    <p class="table-note">料金は税込。月額料金は登録方法（Web／アプリ）で異なる場合があります。作品数が「非公表」のサービスは、公式に本数を発表していません。</p>
+    <p class="table-note">料金は税込。月額料金は登録方法（Web／アプリ）で異なる場合があります。無料期間・同時視聴・ダウンロードの条件の詳細は、サービス名をタップした先のページに書いています。作品数が「非公表」のサービスは、公式に本数を発表していません。</p>
     {note_link(NOTE_ARTICLES["conclusion"], "この8社比較の結論は、noteの記事でもまとめています。")}
+  </section>
+  <section class="sec">
+    <div class="promo-grid">
+      <div class="card promo-card">
+        <p class="category">2027年冬アニメ</p>
+        <h3>2027年冬アニメはどこで見れる？</h3>
+        <p>2027年1月開始の注目作9作品の配信先を、公式発表ベースでまとめました。</p>
+        <p class="promo-link"><a href="{SITE_URL}season/2027-winter/">配信まとめを見る →</a></p>
+      </div>{checker_card()}
+    </div>
   </section>
   <section class="sec">
     {sec_head("目的別のおすすめ", "teal", "迷ったらここから")}
@@ -504,7 +565,7 @@ def build_top(services, works, by_slug):
   </section>
   <section class="sec">
     {sec_head("サービス一覧", "orange", "各サービスの詳細ページへ")}
-    <div class="cards">{''.join(cards)}</div>
+    <div class="svc-list">{''.join(cards)}</div>
   </section>{works_section}
   <section class="sec">
     <div class="card">
@@ -699,12 +760,12 @@ def build_work_page(w, by_slug, works, services):
         slug = s["slug"]
         status = _status_of(w, slug)
         if not status:
-            status = f"見放題配信は確認できていません（{WORKS_DATA_MONTH}）"
+            status = "未確認"
         rows.append(
             "<tr>"
-            f'<th><a href="{SITE_URL}service/{slug}/">{esc(s["name"])}</a></th>'
+            f'<th><a href="{SITE_URL}service/{slug}/">{esc(cmp_name(s))}</a></th>'
             f'<td class="price">{esc(s["price_monthly"])}</td>'
-            f"<td>{esc(s['free_trial'])}</td>"
+            f'<td class="num">{esc(cmp_short(s, 0, "free_trial"))}</td>'
             f"<td>{esc(status)}</td>"
             "</tr>"
         )
@@ -819,7 +880,7 @@ def build_work_page(w, by_slug, works, services):
   <article class="card">
     <p class="category">作品の配信情報</p>
     <h2>配信状況</h2>
-    <p>「{esc(w['title'])}」の配信状況は以下のとおりです（{WORKS_DATA_AS_OF}）。見放題・レンタル・無料見逃しの区別もあわせて確認できます。</p>
+    <p>「{esc(w['title'])}」の配信状況は以下のとおりです（{WORKS_DATA_AS_OF}）。見放題・レンタル・無料見逃しの区別もあわせて確認できます。「未確認」は見放題配信を確認できていないサービスです。</p>
     <div class="table-wrap"><table class="compare">
       <thead><tr><th>サービス</th><th>月額料金（税込）</th><th>無料期間</th><th>配信状況</th></tr></thead>
       <tbody>{''.join(rows)}</tbody>
@@ -1081,9 +1142,9 @@ def build_winter_work_page(w, by_slug):
         s = by_slug[slug]
         svc_rows.append(
             "<tr>"
-            f'<th><a href="{SITE_URL}service/{slug}/">{esc(s["name"])}</a></th>'
+            f'<th><a href="{SITE_URL}service/{slug}/">{esc(cmp_name(s))}</a></th>'
             f'<td class="price">{esc(s["price_monthly"])}</td>'
-            f"<td>{esc(s['free_trial'])}</td>"
+            f'<td class="num">{esc(cmp_short(s, 0, "free_trial"))}</td>'
             "</tr>"
         )
         btn = affiliate_button(s)
